@@ -3,203 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="John Taylor is a research director in Washington, DC." />
   <title>John Taylor</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f7;
-      --text: #1a1a18;
-      --muted: #6b6b67;
-      --link: #1a1a18;
-      --link-hover: #555550;
-      --border: #e4e3df;
-      --amber: #c8922a;
+      color-scheme: light dark;
+      --paper: #faf9f6;
+      --ink: #22211f;
+      --muted: #66635e;
+      --link: #315b78;
+      --rule: #dedbd4;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'IBM Plex Mono', 'Courier New', monospace;
-      font-size: 15px;
-      line-height: 1.75;
-      padding: 3.5rem 1.5rem 6rem;
-      max-width: 580px;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: min(100% - 3rem, 42rem);
       margin: 0 auto;
-      cursor: crosshair;
-      position: relative;
+      padding: clamp(3rem, 9vh, 6rem) 0 4rem;
     }
-
-    body::after {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 256px 256px;
+    header { margin-bottom: 2.5rem; }
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+      margin: 0 0 0.85rem;
     }
-
-    header {
-      margin-bottom: 3rem;
-    }
-
-    header h1 {
-      font-size: 1.1rem;
-      font-weight: normal;
-      letter-spacing: 0.01em;
-      margin-bottom: 1.25rem;
-    }
-
     nav {
       display: flex;
-      gap: 1.25rem;
       flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.8;
     }
-
-    nav a {
-      font-family: 'IBM Plex Mono', 'Courier New', monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      transition: color 0.15s;
-      position: relative;
-    }
-
-    nav a:hover {
-      color: var(--amber);
-    }
-
-    nav a:hover::after {
-      content: '_';
-      animation: blink 1s step-end infinite;
-      color: var(--amber);
-      margin-left: 1px;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    section {
-      margin-bottom: 2.25rem;
-    }
-
-    section p {
-      color: var(--text);
-      margin-bottom: 1em;
-    }
-
-    section p:last-child {
-      margin-bottom: 0;
-    }
-
-    .label {
-      font-family: 'IBM Plex Mono', 'Courier New', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--border);
-      transition: text-decoration-color 0.15s;
-    }
-
-    a:hover {
-      text-decoration-color: var(--muted);
-    }
-
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.17em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    main { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+    p { margin: 0 0 1.25em; }
+    p:last-child { margin-bottom: 0; }
     footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-family: 'IBM Plex Mono', 'Courier New', monospace;
-      font-size: 0.8rem;
+      margin-top: 3.5rem;
       color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #16150f;
-        --text: #e8e6df;
-        --muted: #888880;
-        --link: #e8e6df;
-        --link-hover: #bbb;
-        --border: #2e2d26;
+        --paper: #1b1b19;
+        --ink: #eae7df;
+        --muted: #aaa69d;
+        --link: #9fc5df;
+        --rule: #393832;
       }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>John Taylor</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="mailto:johnroberttay@gmail.com">Contact ↗</a>
-      <a href="https://www.linkedin.com/in/john-t-910505128/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/dragongaard" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://www.discogs.com/user/jawntaylur" target="_blank" rel="noopener">Discogs ↗</a>
-    </nav>
-  </header>
-
-  <section id="about">
-    <div class="label">Now</div>
-    <p>
-      Research Director at <a href="https://morningconsult.com" target="_blank" rel="noopener">Morning Consult</a>.
-      I support our custom research team and lead client engagements to help answer
-      their most pressing business questions. I design custom surveys on products
-      and brands, consumers and stakeholders, and corporate reputation.
-      Based in Washington, D.C.
-    </p>
-  </section>
-
-  <section>
-    <div class="label">Before</div>
-    <p>
-      Marketing and political consulting at IMGE and Victory Phones.
-    </p>
-  </section>
-
-  <section>
-    <div class="label">Education</div>
-    <p>
-      Philosophy and history at Hillsdale College. Graduate coursework at
-      the Dominican School of Philosophy and Theology and the Graduate Theological Union.
-      Master's thesis on Heidegger's critique of the Aristotelian definition of truth
-      in relation to Aquinas' metaphysics and epistemology.
-    </p>
-    <p>
-      I study the origins and evolution of ideas. That thread runs through my work:
-      how opinion and thought shape the world.
-    </p>
-  </section>
-
-  <footer>
-    &copy; 2026 John Taylor
-  </footer>
-
+  <div class="page">
+    <header>
+      <h1>John Taylor</h1>
+      <nav aria-label="Contact and profiles">
+        <a href="mailto:johnroberttay@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/john-t-910505128/">LinkedIn</a>
+        <a href="https://github.com/dragongaard">GitHub</a>
+        <a href="https://www.discogs.com/user/jawntaylur">Discogs</a>
+      </nav>
+    </header>
+    <main>
+      <p>
+        I live in Washington, DC, and work at <a href="https://morningconsult.com">Morning Consult</a>,
+        a global market intelligence company. I lead survey research engagements for clients in finance,
+        technology, politics, and other sectors, helping them answer some of their most pressing business questions.
+      </p>
+      <p>
+        Previously, I ran integrated advertising programs for political and advocacy campaigns at a boutique
+        marketing agency. Before that, I worked as a data analyst and pollster in the Midwest.
+      </p>
+      <p>
+        I studied history and philosophy at Hillsdale College and earned a master’s degree with honors
+        from the Dominican School of Philosophy and Theology. I also completed coursework at the University
+        of California, Berkeley, and the Center for Jewish Studies at the Graduate Theological Union.
+        My thesis examined Martin Heidegger’s critique of the Aristotelian understanding of truth
+        as the <em>adaequatio</em> of intellect and thing.
+      </p>
+    </main>
+    <footer>&copy; 2026 John Taylor</footer>
+  </div>
 </body>
 </html>
